@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Summer Go Academia em Agenor de Campos, Mongaguá. Treine com energia, estrutura e acompanhamento para evoluir de verdade." />
+  <title>Summer Go Academia | Academia em Mongaguá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --black:#080808;
+      --black-2:#111;
+      --yellow:#ffd000;
+      --orange:#ff6a00;
+      --white:#fff;
+      --muted:#b9b9b9;
+      --line:rgba(255,255,255,.11);
+      --shadow:0 20px 60px rgba(0,0,0,.38);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"Montserrat",Arial,sans-serif;
+      background:var(--black);
+      color:var(--white);
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    .container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .eyebrow{
+      color:var(--yellow);
+      text-transform:uppercase;
+      letter-spacing:.18em;
+      font-size:.75rem;
+      font-weight:800;
+      margin-bottom:14px;
+    }
+    .title{
+      font-family:"Anton",sans-serif;
+      font-size:clamp(2.5rem,6vw,5.8rem);
+      line-height:.95;
+      text-transform:uppercase;
+      letter-spacing:.01em;
+    }
+    .section-title{
+      font-family:"Anton",sans-serif;
+      font-size:clamp(2.2rem,4vw,4.4rem);
+      line-height:1;
+      text-transform:uppercase;
+    }
+    .highlight{
+      background:linear-gradient(90deg,var(--yellow),var(--orange));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:54px;
+      padding:0 26px;
+      border-radius:10px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.03em;
+      transition:.25s ease;
+      cursor:pointer;
+      border:0;
+    }
+    .btn-primary{
+      background:linear-gradient(90deg,var(--yellow),var(--orange));
+      color:#111;
+      box-shadow:0 12px 34px rgba(255,106,0,.22);
+    }
+    .btn-primary:hover{transform:translateY(-3px);filter:brightness(1.08)}
+    .btn-outline{border:1px solid rgba(255,255,255,.32);color:#fff}
+    .btn-outline:hover{background:#fff;color:#111}
+    header{
+      position:fixed;
+      inset:0 0 auto 0;
+      z-index:30;
+      background:rgba(8,8,8,.78);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:1000;
+      font-size:1.1rem;
+      text-transform:uppercase;
+    }
+    .logo-mark{
+      width:42px;height:42px;
+      border-radius:10px;
+      display:grid;place-items:center;
+      color:#111;
+      background:linear-gradient(135deg,var(--yellow),var(--orange));
+      font-family:"Anton",sans-serif;
+      font-size:1.2rem;
+      transform:skew(-8deg);
+    }
+    nav ul{display:flex;list-style:none;gap:28px;align-items:center}
+    nav a{font-size:.85rem;font-weight:700;color:#ddd}
+    nav a:hover{color:var(--yellow)}
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      position:relative;
+      padding:130px 0 80px;
+      background:
+        linear-gradient(90deg,rgba(0,0,0,.97) 0%,rgba(0,0,0,.82) 44%,rgba(0,0,0,.27) 72%,rgba(0,0,0,.65) 100%),
+        url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=88") center/cover;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;inset:auto 0 0;
+      height:180px;
+      background:linear-gradient(transparent,var(--black));
+    }
+    .hero-content{position:relative;z-index:2;max-width:760px}
+    .hero p{
+      max-width:620px;
+      margin:24px 0 30px;
+      color:#ddd;
+      font-size:clamp(1rem,1.8vw,1.2rem);
+    }
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .trust-row{
+      display:flex;
+      gap:28px;
+      flex-wrap:wrap;
+      margin-top:34px;
+      color:#ddd;
+      font-size:.9rem;
+      font-weight:700;
+    }
+    .trust-item::before{content:"✓";color:var(--yellow);margin-right:8px}
+    .stripe{
+      background:linear-gradient(90deg,var(--yellow),var(--orange));
+      color:#111;
+      overflow:hidden;
+      white-space:nowrap;
+      transform:rotate(-1deg) scale(1.02);
+      position:relative;
+      z-index:3;
+    }
+    .stripe-track{
+      display:inline-block;
+      padding:15px 0;
+      font-family:"Anton",sans-serif;
+      font-size:1.5rem;
+      text-transform:uppercase;
+      animation:marquee 22s linear infinite;
+    }
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    section{padding:100px 0}
+    .problem-grid,.benefit-grid,.testimonial-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:40px;
+    }
+    .card{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+      border-radius:18px;
+      padding:30px;
+      box-shadow:var(--shadow);
+    }
+    .card .num{
+      font-family:"Anton";
+      font-size:3rem;
+      color:var(--orange);
+      line-height:1;
+      margin-bottom:18px;
+    }
+    .card h3{font-size:1.18rem;margin-bottom:10px}
+    .card p{color:var(--muted);font-size:.94rem}
+    .split{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+    .photo-stack{position:relative;min-height:520px}
+    .photo-main{
+      width:86%;
+      height:500px;
+      object-fit:cover;
+      border-radius:24px;
+      filter:grayscale(.2) contrast(1.05);
+      border:1px solid rgba(255,255,255,.15);
+    }
+    .photo-small{
+      position:absolute;
+      right:0;bottom:-25px;
+      width:48%;height:250px;
+      object-fit:cover;
+      border-radius:20px;
+      border:7px solid var(--black);
+    }
+    .badge{
+      position:absolute;right:4%;top:35px;
+      width:126px;height:126px;border-radius:50%;
+      display:grid;place-items:center;text-align:center;
+      color:#111;font-family:"Anton";font-size:1.05rem;
+      background:linear-gradient(135deg,var(--yellow),var(--orange));
+      transform:rotate(8deg);
+    }
+    .bullet-list{display:grid;gap:16px;margin:30px 0}
+    .bullet{
+      display:flex;gap:14px;align-items:flex-start;
+      color:#ddd;
+    }
+    .bullet span{
+      min-width:30px;height:30px;border-radius:50%;
+      display:grid;place-items:center;background:var(--yellow);color:#111;font-weight:900
+    }
+    .benefit-card{
+      position:relative;overflow:hidden;min-height:230px;
+    }
+    .benefit-card::after{
+      content:"";
+      position:absolute;right:-35px;bottom:-35px;
+      width:120px;height:120px;border-radius:50%;
+      background:radial-gradient(circle,var(--orange),transparent 70%);
+      opacity:.28;
+    }
+    .benefit-icon{font-size:2rem;margin-bottom:18px}
+    .cta-band{
+      margin-top:30px;
+      border-radius:22px;
+      padding:42px;
+      background:linear-gradient(110deg,var(--yellow),var(--orange));
+      color:#111;
+      display:flex;align-items:center;justify-content:space-between;gap:30px;
+    }
+    .cta-band h3{
+      font-family:"Anton";
+      font-size:clamp(2rem,4vw,3.7rem);
+      line-height:1;
+      text-transform:uppercase;
+    }
+    .cta-band .btn{background:#111;color:#fff;white-space:nowrap}
+    .testimonial-card strong{display:block;margin-top:16px;color:var(--yellow)}
+    .stars{color:var(--yellow);letter-spacing:.08em;margin-bottom:15px}
+    .location{
+      background:
+        linear-gradient(90deg,rgba(0,0,0,.95),rgba(0,0,0,.72)),
+        url("https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1800&q=85") center/cover;
+    }
+    .info-box{
+      max-width:650px;
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:34px;
+      background:rgba(10,10,10,.82);
+      backdrop-filter:blur(8px);
+    }
+    .info-row{padding:16px 0;border-bottom:1px solid var(--line)}
+    .info-row:last-child{border-bottom:0}
+    .info-row small{display:block;color:var(--yellow);font-weight:800;text-transform:uppercase;margin-bottom:4px}
+    .faq{max-width:860px;margin:40px auto 0}
+    details{border-bottom:1px solid var(--line);padding:20px 0}
+    summary{cursor:pointer;font-weight:800;font-size:1.06rem;list-style:none}
+    summary::after{content:"+";float:right;color:var(--yellow);font-size:1.5rem}
+    details[open] summary::after{content:"–"}
+    details p{padding-top:13px;color:var(--muted)}
+    footer{padding:35px 0;border-top:1px solid var(--line);color:#999;font-size:.85rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .mobile-bar{display:none}
+    @media(max-width:850px){
+      nav ul{display:none}
+      .nav .btn{display:none}
+      .hero{background-position:62% center}
+      .hero::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.14)}
+      .problem-grid,.benefit-grid,.testimonial-grid{grid-template-columns:1fr}
+      .split{grid-template-columns:1fr;gap:38px}
+      .photo-stack{min-height:430px}
+      .photo-main{height:400px}
+      .photo-small{height:200px}
+      .cta-band{flex-direction:column;align-items:flex-start;padding:30px}
+      .mobile-bar{
+        display:flex;position:fixed;z-index:40;left:12px;right:12px;bottom:12px;
+        min-height:58px;border-radius:14px;align-items:center;justify-content:center;
+        background:linear-gradient(90deg,var(--yellow),var(--orange));
+        color:#111;font-weight:1000;text-transform:uppercase;
+        box-shadow:0 12px 40px rgba(0,0,0,.45);
+      }
+      body{padding-bottom:82px}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#inicio" class="logo">
+      <span class="logo-mark">SG</span>
+      <span>Summer Go Academia</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#estrutura">Estrutura</a></li>
+        <li><a href="#beneficios">Benefícios</a></li>
+        <li><a href="#localizacao">Localização</a></li>
+        <li><a href="#faq">Dúvidas</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="#contato">Começar agora</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">Academia em Agenor de Campos • Mongaguá</div>
+        <h1 class="title">O seu próximo nível <span class="highlight">começa aqui.</span></h1>
+        <p>Mais do que treinar, é sobre construir força, confiança e consistência. Encontre o ambiente certo para sair da promessa e transformar treino em resultado.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contato">Quero conhecer a academia</a>
+          <a class="btn btn-outline" href="https://www.instagram.com/summergo_academia/" target="_blank" rel="noopener">Ver Instagram</a>
+        </div>
+        <div class="trust-row">
+          <span class="trust-item">Ambiente motivador</span>
+          <span class="trust-item">Treino para diferentes objetivos</span>
+          <span class="trust-item">Localização em Agenor de Campos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stripe">
+    <div class="stripe-track">
+      FOCO • FORÇA • EVOLUÇÃO • DISCIPLINA • RESULTADO • SUMMER GO • FOCO • FORÇA • EVOLUÇÃO • DISCIPLINA • RESULTADO • SUMMER GO •
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="eyebrow">Chega de adiar</div>
+      <h2 class="section-title">Seu objetivo não precisa esperar <span class="highlight">mais uma segunda-feira.</span></h2>
+      <div class="problem-grid">
+        <article class="card"><div class="num">01</div><h3>Falta de constância</h3><p>Quando o ambiente não motiva, qualquer desculpa vira motivo para abandonar o treino.</p></article>
+        <article class="card"><div class="num">02</div><h3>Treinar sem direção</h3><p>Fazer exercícios sem clareza de objetivo pode gerar frustração e pouca percepção de evolução.</p></article>
+        <article class="card"><div class="num">03</div><h3>Academia longe ou impessoal</h3><p>Quanto mais difícil encaixar o treino na rotina, maior a chance de você deixar para depois.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="estrutura" style="background:#0d0d0d">
+    <div class="container split">
+      <div class="photo-stack">
+        <img class="photo-main" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1100&q=85" alt="Treino de musculação">
+        <img class="photo-small" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=700&q=85" alt="Equipamentos de academia">
+        <div class="badge">VENHA<br>CONHECER</div>
+      </div>
+      <div>
+        <div class="eyebrow">Uma academia para fazer acontecer</div>
+        <h2 class="section-title">Treine perto de casa e transforme esforço em <span class="highlight">evolução.</span></h2>
+        <div class="bullet-list">
+          <div class="bullet"><span>✓</span><div><strong>Ambiente que estimula disciplina</strong><br>Um espaço pensado para você entrar no ritmo e manter a frequência.</div></div>
+          <div class="bullet"><span>✓</span><div><strong>Treino alinhado ao seu objetivo</strong><br>Emagrecimento, condicionamento, ganho de força ou qualidade de vida.</div></div>
+          <div class="bullet"><span>✓</span><div><strong>Praticidade para a sua rotina</strong><br>Localização em Agenor de Campos, para treinar sem atravessar a cidade.</div></div>
+        </div>
+        <a class="btn btn-primary" href="#contato">Agendar uma visita</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="beneficios">
+    <div class="container">
+      <div class="eyebrow">Por que escolher a Summer Go</div>
+      <h2 class="section-title">Tudo começa com a decisão de <span class="highlight">não desistir de você.</span></h2>
+      <div class="benefit-grid">
+        <article class="card benefit-card"><div class="benefit-icon">⚡</div><h3>Mais energia no dia a dia</h3><p>Construa uma rotina mais ativa e sinta a diferença na disposição, no foco e no bem-estar.</p></article>
+        <article class="card benefit-card"><div class="benefit-icon">🏋️</div><h3>Evolução gradual</h3><p>Treino consistente é o que transforma pequenas conquistas em resultados visíveis.</p></article>
+        <article class="card benefit-card"><div class="benefit-icon">🔥</div><h3>Ambiente motivador</h3><p>Treinar perto de pessoas com o mesmo objetivo ajuda você a continuar, inclusive nos dias difíceis.</p></article>
+        <article class="card benefit-card"><div class="benefit-icon">🎯</div><h3>Objetivo bem definido</h3><p>Entre sabendo onde quer chegar e acompanhe sua evolução com mais clareza.</p></article>
+        <article class="card benefit-card"><div class="benefit-icon">📍</div><h3>Perto de você</h3><p>Academia localizada em Agenor de Campos, Mongaguá, facilitando a constância.</p></article>
+        <article class="card benefit-card"><div class="benefit-icon">🤝</div><h3>Você não precisa começar pronto</h3><p>Comece do seu nível atual. O mais importante é dar o primeiro passo e seguir evoluindo.</p></article>
+      </div>
+
+      <div class="cta-band" id="contato">
+        <div>
+          <small style="font-weight:900;text-transform:uppercase">Seu primeiro passo é simples</small>
+          <h3>Conheça a Summer Go e comece a treinar.</h3>
+        </div>
+        <!-- SUBSTITUA O LINK ABAIXO PELO WHATSAPP REAL -->
+        <a class="btn" href="https://www.instagram.com/summergo_academia/" target="_blank" rel="noopener">Falar com a academia</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#0d0d0d">
+    <div class="container">
+      <div class="eyebrow">Prova social</div>
+      <h2 class="section-title">Resultados começam com <span class="highlight">experiências reais.</span></h2>
+      <div class="testimonial-grid">
+        <article class="card testimonial-card"><div class="stars">★★★★★</div><p>“Insira aqui um depoimento real de aluno destacando atendimento, ambiente e evolução.”</p><strong>Nome do aluno</strong></article>
+        <article class="card testimonial-card"><div class="stars">★★★★★</div><p>“Insira aqui um depoimento real de aluno que começou do zero e conseguiu manter a rotina.”</p><strong>Nome do aluno</strong></article>
+        <article class="card testimonial-card"><div class="stars">★★★★★</div><p>“Insira aqui um depoimento real sobre estrutura, equipamentos e localização.”</p><strong>Nome do aluno</strong></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="location" id="localizacao">
+    <div class="container">
+      <div class="info-box">
+        <div class="eyebrow">Venha conhecer</div>
+        <h2 class="section-title">Summer Go <span class="highlight">Academia</span></h2>
+        <div class="info-row">
+          <small>Endereço</small>
+          Avenida Nossa Senhora de Fátima, 1046 — Agenor de Campos — Mongaguá/SP
+        </div>
+        <div class="info-row">
+          <small>Horário público encontrado</small>
+          Segunda a sexta: 06h às 22h<br>
+          <span style="color:#999;font-size:.85rem">Confirme finais de semana e feriados diretamente com a academia.</span>
+        </div>
+        <div class="info-row">
+          <small>Instagram</small>
+          @summergo_academia
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Summer+Go+Academia+Avenida+Nossa+Senhora+de+Fatima+1046+Mongagua" target="_blank" rel="noopener">Como chegar</a>
+          <a class="btn btn-outline" href="https://www.instagram.com/summergo_academia/" target="_blank" rel="noopener">Abrir Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="eyebrow" style="text-align:center">Dúvidas frequentes</div>
+      <h2 class="section-title" style="text-align:center">Antes de começar</h2>
+      <div class="faq">
+        <details><summary>Preciso já estar em forma para começar?</summary><p>Não. A academia é justamente o lugar para iniciar sua evolução. O ideal é respeitar seu nível atual e progredir com constância.</p></details>
+        <details><summary>Posso conhecer a academia antes de fechar um plano?</summary><p>Use o botão de contato para consultar a disponibilidade de uma visita e conhecer o ambiente.</p></details>
+        <details><summary>Quais planos estão disponíveis?</summary><p>Os valores e condições devem ser confirmados diretamente com a Summer Go, pois podem mudar conforme campanhas e períodos promocionais.</p></details>
+        <details><summary>Onde fica a Summer Go?</summary><p>Na Avenida Nossa Senhora de Fátima, 1046, em Agenor de Campos, Mongaguá.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© 2026 Summer Go Academia. Todos os direitos reservados.</span>
+    <span>Landing page demonstrativa — substituir imagens genéricas por fotos reais da academia.</span>
+  </div>
+</footer>
+
+<a class="mobile-bar" href="#contato">Quero conhecer a Summer Go</a>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const id = link.getAttribute('href');
+      if(id.length > 1){
+        e.preventDefault();
+        document.querySelector(id)?.scrollIntoView({behavior:'smooth'});
+      }
+    });
+  });
+</script>
+</body>
+</html>
